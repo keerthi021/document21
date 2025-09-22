@@ -82,9 +82,9 @@ body {
 .home-content {
   position: relative;
   z-index: 1;
+  /* background: rgba(0, 0, 0, 0.4); */ /* remove overlay */
   padding: 20px;
   border-radius: 10px;
-  background: none; /* remove overlay */
 }
 
 
@@ -293,15 +293,121 @@ body {
   border-radius: 6px;
 }
 
-.delete-btn {
+.remove-all-btn {
   background: crimson;
   color: white;
   border: none;
-  padding: 5px 10px;
-  border-radius: 6px;
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 10px;
   cursor: pointer;
+  font-weight: 600;
+  margin-left: 20px; /* spacing from Checkout button */
+  transition: background 0.3s;
 }
 
-.delete-btn:hover {
+.remove-all-btn:hover {
   background: darkred;
+}
+
+@media (max-width: 768px) {
+  .remove-all-btn {
+    margin-left: 0;
+    margin-top: 10px;
+    width: 100%;
+  }
+}
+/* Responsive Styles */
+@media (max-width: 1200px) {
+  .navbar-container {
+    padding: 10px 15px;
+  }
+  
+  .product-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+  }
+  
+  .home-content h1 {
+    font-size: 42px;
+  }
+  
+  .home-content p {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 992px) {
+  .product-grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+  }
+
+  .home-content h1 {
+    font-size: 36px;
+  }
+  
+  .home-content p {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 200px;
+    flex-direction: column;
+    transform: translateX(100%);
+    background-color: rgba(0, 0, 0, 0.95);
+    padding: 20px;
+    border-radius: 0 0 0 10px;
+    gap: 15px;
+  }
+
+  .nav-links.active {
+    transform: translateX(0);
+  }
+
+  .nav-links li a {
+    font-size: 18px;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+  
+  .product-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+  }
+
+  .home-content h1 {
+    font-size: 32px;
+  }
+
+  .home-content p {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+  }
+
+  .home-content h1 {
+    font-size: 28px;
+  }
+
+  .home-content p {
+    font-size: 14px;
+  }
+
+  .nav-links li a {
+    font-size: 16px;
+    padding: 6px 8px;
+  }
 }

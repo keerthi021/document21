@@ -15,10 +15,13 @@ import macbook16 from "./images/newmacbook1.jpg";
 
 function App() {
   const [cart, setCart] = useState([]);
+  const [menuOpen, setMenuOpen] = useState(false); // hamburger toggle
 
   const addToCart = (product) => {
     setCart([...cart, product]);
   };
+
+  const toggleMenu = () => setMenuOpen(!menuOpen);
 
   const phones = [
     { name: "iPhone 17", price: "$799", features: ["6.1-inch display", "Dual Camera", "A18 Chip"], img: iphone16 },
@@ -33,33 +36,39 @@ function App() {
   ];
 
   return (
-    <div>
+    <div className="container">
       {/* Navbar */}
       <nav className="navbar">
         <div className="navbar-container">
           <div className="logo">MyStore</div>
-          <ul className="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#products">Products</a></li>
-            <li><a href="#cart">Cart ({cart.length})</a></li>
+
+          {/* Hamburger icon */}
+          <div className="hamburger" onClick={toggleMenu}>
+            <span className={`bar ${menuOpen ? "open" : ""}`}></span>
+            <span className={`bar ${menuOpen ? "open" : ""}`}></span>
+            <span className={`bar ${menuOpen ? "open" : ""}`}></span>
+          </div>
+
+          <ul className={`nav-links ${menuOpen ? "active" : ""}`}>
+            <li><a href="#home" onClick={() => setMenuOpen(false)}>Home</a></li>
+            <li><a href="#about" onClick={() => setMenuOpen(false)}>About</a></li>
+            <li><a href="#products" onClick={() => setMenuOpen(false)}>Products</a></li>
+            <li><a href="#cart" onClick={() => setMenuOpen(false)}>Cart ({cart.length})</a></li>
           </ul>
         </div>
       </nav>
 
       {/* Home Section */}
-<section id="home" className="home-section">
-  <video autoPlay muted loop playsInline className="bg-video">
-    <source src="/videos/bgvideo1.mp4" type="video/mp4" />
-    Your browser does not support the video tag.
-  </video>
-
-  <div className="home-content">
-    <h1>Welcome to MyStore</h1>
-    <p>Discover the best tech products and deals right here.</p>
-  </div>
-</section>
-
+      <section id="home" className="home-section">
+        <video autoPlay muted loop playsInline className="bg-video">
+          <source src="/videos/bgvideo1.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+        <div className="home-content">
+          <h1>Welcome to MyStore</h1>
+          <p>Discover the best tech products and deals right here.</p>
+        </div>
+      </section>
 
       {/* About Section */}
       <section id="about" className="about-section" style={{ backgroundImage: `url(${aboutBg})` }}>
@@ -131,7 +140,9 @@ function App() {
               Total: ${cart.reduce((acc, item) => acc + parseInt(item.price.replace('$','')),0)}
             </div>
             <button className="checkout-btn">Checkout</button>
+  <button className="remove-all-btn" onClick={() => setCart([])}>Remove All</button>
           </div>
+          
         )}
       </section>
     </div>
